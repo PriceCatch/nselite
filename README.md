@@ -56,7 +56,7 @@ Runnable scripts for every function, in [`examples/`](https://github.com/PriceCa
 | [02_archives_and_frames.py](https://github.com/PriceCatch/nselite/blob/main/examples/02_archives_and_frames.py) | All bhavcopies for a day, `NotAvailable` on holidays, `read_report` into pandas |
 | [03_history.py](https://github.com/PriceCatch/nselite/blob/main/examples/03_history.py) | Stock, index and VIX history over any range, as a DataFrame |
 | [04_market.py](https://github.com/PriceCatch/nselite/blob/main/examples/04_market.py) | Market status, holidays, symbol search, index constituents, gainers/losers, volume spikes |
-| [05_corporate.py](https://github.com/PriceCatch/nselite/blob/main/examples/05_corporate.py) | Corporate actions, announcements, board meetings, event calendar, circulars, annual reports |
+| [05_corporate.py](https://github.com/PriceCatch/nselite/blob/main/examples/05_corporate.py) | Corporate actions, announcements, board meetings, event calendar, circulars, annual reports, QIPs |
 | [06_filings.py](https://github.com/PriceCatch/nselite/blob/main/examples/06_filings.py) | Financial results, results comparison, Integrated Filings, XBRL download |
 | [07_sync.py](https://github.com/PriceCatch/nselite/blob/main/examples/07_sync.py) | `SyncNSE` for plain scripts and notebooks |
 | [08_compat.py](https://github.com/PriceCatch/nselite/blob/main/examples/08_compat.py) | Drop-in replacement for NseIndiaApi scripts |
@@ -69,7 +69,7 @@ Run one with `uv run python examples/03_history.py`; files go under `./data`.
 | --- | --- |
 | reports | `daily_reports`, `download_report`, `download_reports` (17 `ReportKey`s) |
 | archives | `equity_bhavcopy`, `delivery_bhavcopy`, `indices_bhavcopy`, `priceband_report`, `pr_bhavcopy`, `cm_mii_security_report` |
-| corporate | `actions`, `announcements`, `board_meetings`, `event_calendar`, `annual_reports`, `circulars`, `download_document` |
+| corporate | `actions`, `announcements`, `board_meetings`, `event_calendar`, `annual_reports`, `circulars`, `download_document`, `qip_issues`, `qip_allottees` |
 | filings | `financial_results`, `results_comparison`, `integrated_filing_results`, `financial_results_xbrl`, `download_xbrl`, `fetch_xbrl_filings` |
 | market | `status`, `lookup`, `holidays`, `indices`, `equity_stocks_by_index`, `volume_gainers`, `traded_stocks`, `gainers`, `losers` |
 | history | `equity_history`, `index_history`, `vix_history` (complete, oldest first) |

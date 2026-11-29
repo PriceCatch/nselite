@@ -69,6 +69,9 @@ async def test_market_and_corporate_endpoints() -> None:
         assert isinstance(await nse.actions(), list)
         assert isinstance(await nse.event_calendar(), list)
         assert (await nse.annual_reports("HDFCBANK"))["data"]
+        qips = await nse.qip_issues()
+        assert qips and qips[0]["xmlFileName"]
+        assert await nse.qip_allottees(qips[0])
 
 
 async def test_xbrl_both_sources(tmp_path: Path) -> None:

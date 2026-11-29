@@ -1,4 +1,4 @@
-"""Corporate actions, announcements, board meetings, events, circulars and annual reports.
+"""Corporate actions, announcements, board meetings, events, circulars, annual reports and QIPs.
 
 Run: uv run python examples/05_corporate.py
 """
@@ -24,6 +24,14 @@ async def main() -> None:
 
         for m in await nse.board_meetings(from_date=today, to_date=today + timedelta(days=7)):
             print("board meeting:", m["bm_date"], m["bm_symbol"], m["bm_purpose"])
+
+        # Completed QIPs (newest first) and who was allotted shares in the latest one
+        qips = await nse.qip_issues(from_date=today - timedelta(days=90), to_date=today)
+        for q in qips[:3]:
+            print("QIP:", q["dtOfAllotmentOfShares"], q["nsesymbol"], "at", q["issPricePerUnit"])
+        if qips:
+            for a in (await nse.qip_allottees(qips[0]))[:3]:
+                print("  allottee:", a["name"], a["category"], f"{(a['pct_of_issue'] or 0):.1%}")
 
         for e in (await nse.event_calendar())[:5]:
             print("event:", e["date"], e["symbol"], e["purpose"])

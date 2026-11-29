@@ -77,6 +77,8 @@ holiday or before NSE publishes (around 18:30 IST).
 | `actions` | `segment` | `"equities"`, `"sme"`, `"debt"`, `"mf"` |
 | `announcements` | `index` | `"equities"`, `"sme"`, `"debt"`, `"mf"`, `"invitsreits"` |
 | `board_meetings`, `event_calendar`, `annual_reports` | `index` / `segment` | `"equities"`, `"sme"` |
+| `qip_issues` | `stage` | `"listing"` (completed issues), `"in_principle"` (approvals before an issue) |
+| `qip_issues` | `from_date`, `to_date` | pass both or neither (latest 100); records from April 2023, any length |
 | `financial_results` | `segment` | `"equities"`, `"sme"`, `"debt"`, `"mf"` |
 | `financial_results`, `financial_results_xbrl`, `fetch_xbrl_filings` | `period` | `"quarterly"`, `"annual"`, `"half-yearly"` |
 | `financial_results_xbrl`, `fetch_xbrl_filings` | `basis` | `"both"`, `"consolidated"`, `"standalone"` |

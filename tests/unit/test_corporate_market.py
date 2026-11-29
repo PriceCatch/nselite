@@ -1,13 +1,15 @@
+import json
 from datetime import date, datetime
 from pathlib import Path
 
 import pytest
 import respx
 
-from nselite import NSE
+from nselite import NSE, NotAvailable
 from nselite.market import gainers, losers
 
 API = "https://www.nseindia.in/api"
+FIXTURES = Path(__file__).parent.parent / "fixtures"
 
 
 async def test_actions_sends_nse_date_format(nse: NSE, router: respx.MockRouter) -> None:
@@ -102,3 +104,52 @@ async def test_corporate_symbols_are_upper_cased(nse: NSE, router: respx.MockRou
     route = router.get(f"{API}/annual-reports").respond(200, json={"data": []})
     await nse.annual_reports("tcs")
     assert route.calls.last.request.url.params["symbol"] == "TCS"
+
+
+async def test_qip_issues_listing_drops_repeated_filings(
+    nse: NSE, router: respx.MockRouter
+) -> None:
+    body = json.loads((FIXTURES / "qip_listing.json").read_text())
+    route = router.get(f"{API}/corporate-further-issues-qip").respond(200, json=body)
+    out = await nse.qip_issues(from_date=date(2023, 4, 1), to_date=date(2026, 11, 29))
+    assert [r["nsesymbol"] for r in out] == ["SHALPAINTS", "CHOLAFIN"]  # CHOLAFIN filed twice
+    assert out[0]["issPricePerUnit"] == "77"
+    assert dict(route.calls.last.request.url.params) == {
+        "index": "FIQIPLS",
+        "from_date": "01-04-2023",
+        "to_date": "29-11-2026",
+    }
+
+
+async def test_qip_issues_in_principle_and_bad_stage(nse: NSE, router: respx.MockRouter) -> None:
+    route = router.get(f"{API}/corporate-further-issues-qip").respond(200, json={"data": []})
+    assert await nse.qip_issues("in_principle") == []
+    assert route.calls.last.request.url.params["index"] == "FIQIPIP"
+    with pytest.raises(ValueError):
+        await nse.qip_issues("allotted")  # type: ignore[arg-type]
+
+
+async def test_qip_issues_without_data_is_not_available(nse: NSE, router: respx.MockRouter) -> None:
+    router.get(f"{API}/corporate-further-issues-qip").respond(200, json={"msg": "no"})
+    with pytest.raises(NotAvailable):
+        await nse.qip_issues()
+
+
+async def test_qip_allottees_from_listing_record(nse: NSE, router: respx.MockRouter) -> None:
+    url = "https://nsearchives.nseindia.in/corporate/xbrl/QIP_LS_1760834_23112026052005_WEB.xml"
+    router.get(url).respond(200, content=(FIXTURES / "qip_listing.xml").read_bytes())
+    out = await nse.qip_allottees({"xmlFileName": url})
+    assert len(out) == 3
+    assert out[0] == {
+        "name": "VENUS INVESTMENTS VCC - VENUS STELLAR FUND",
+        "category": "Foreign Portfolio Investor",
+        "shares": 9090910,
+        "pct_of_issue": 0.175,
+    }
+
+
+async def test_qip_allottees_rejects_html(nse: NSE, router: respx.MockRouter) -> None:
+    url = "https://nsearchives.nseindia.in/corporate/xbrl/missing.xml"
+    router.get(url).respond(200, content=b"<html>not here</html>")
+    with pytest.raises(NotAvailable):
+        await nse.qip_allottees(url)

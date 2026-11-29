@@ -2,7 +2,7 @@
 
 All notable changes to nselite. Versions follow SemVer; below 1.0 a public rename is a minor bump.
 
-## Unreleased
+## 0.4.0 — 2026-11-29
 
 ### Added
 - `NSE.qip_issues()`: qualified institutional placements filed with NSE (listing stage: bid
@@ -10,6 +10,9 @@ All notable changes to nselite. Versions follow SemVer; below 1.0 a public renam
   Repeated filings are dropped.
 - `NSE.qip_allottees()`: the named allottees of a QIP (name, category, shares, share of the
   issue) from its listing-stage XBRL file; `parse_qip_allottees()` parses a saved file.
+
+### Benchmarks (2026-11-29, single run)
+- 30-weekday CM bhavcopy backfill: 27 files + 3 holidays in 9.4 s (3.2 files/s, at the rate limit).
 
 ## 0.3.0 — 2026-11-20
 
